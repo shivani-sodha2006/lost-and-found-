@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATE</title>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <h1>CREATE YOUR POST </h1>
+    <div>
+        <form method="post" action="/new">
+            <input type="text" name="itemName" placeholder="itemname"/>
+            <input type="text" name="description" placeholder="Description">
+            <input type="text" name="location" placeholder="Location">
+            <input type="text" name="status" placeholder="lost or found">
+            <input type="text" name="contactInfo" placeholder="Contact info">
+            <input type="text" name="postedBy" placeholder="Your name">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+</body>
+</html>

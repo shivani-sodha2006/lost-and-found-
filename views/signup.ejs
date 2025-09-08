@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   
+    <title>Signup</title>
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+<div  >
+    <form action="/user/signup" method="post">
+      <div >
+        <label>Full Name</label>
+        <input type="text" id="fullName" name="fullName">
+        
+      </div>
+        <div >
+          <label>Email address</label>
+          <input type="email"  name="email" >
+        </div>
+        <div >
+          <label>Password</label>
+          <input type="password"  name="password">
+        </div>
+        
+        <button type="submit">Submit</button>
+      </form>
+
+</div>
+</body>
+
+</html>

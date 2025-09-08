@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Posts</title>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <h1>POSTS MADE BY YOU</h1>
+    <% if (locals.items) { %>
+        <% items.forEach(item => { %>
+      <div class="card">
+        <h3><%= item.itemName %></h3>
+        <p><%= item.description %></p>
+        <p><b>Location:</b> <%= item.location %></p>
+        <p><b>Status:</b> <%= item.status %></p>
+        <p><b>Contact:</b> <%= item.contactInfo %></p>
+        <p><small>Posted by <%= item.postedBy %></small></p>
+        <button onclick="deletePost('<%= item._id %>')">Delete Post</button>
+      </div>
+    <% }) %>
+    <% } %>
+
+<script>
+  function deletePost(id) {
+    fetch('/user/post/' + id, { method: 'DELETE' })
+      .then(() => location.reload())
+      .catch(err => console.error(err));
+  }
+</script>
+
+</body>
+</html>

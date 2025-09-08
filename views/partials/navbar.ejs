@@ -1,0 +1,39 @@
+<style>
+  nav {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .brand {
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+
+<nav>
+  <div class="brand">Lost & Found</div>
+  <div>
+    <% if (!user) { %>
+      <a href="/user/signup">Signup</a>
+      <a href="/user/signin">Signin</a>
+    <% } else { %>
+      <a href="/user/logout">Logout</a>
+      <a href="/user/Post">Your Posts</a>
+    <% } %>
+  </div>
+</nav>
